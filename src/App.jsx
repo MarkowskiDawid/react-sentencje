@@ -8,11 +8,15 @@ function App() {
  const nowa = { id: Date.now(), tekst: tekst };
  setLista([nowa, ...lista]);
  }
+ function usun(id) {
+ setLista(lista.filter((s) => s.id !== id));
+ }
+ 
  return (
  <main>
  <h1>Sentencje</h1>
  <Formularz onDodaj={dodaj} />
- <ListaSentencji lista={lista} />
+<ListaSentencji lista={lista} onUsun={usun} />
  </main>
  );
 }
